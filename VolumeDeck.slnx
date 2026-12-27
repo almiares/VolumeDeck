@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VolumeDeck.App/VolumeDeck.App.csproj" />
+    <Project Path="src/VolumeDeck.Audio.Windows/VolumeDeck.Audio.Windows.csproj" />
+    <Project Path="src/VolumeDeck.Core/VolumeDeck.Core.csproj" />
+    <Project Path="src/VolumeDeck.Infrastructure/VolumeDeck.Infrastructure.csproj" />
+    <Project Path="src/VolumeDeck.Integrations.FxSound/VolumeDeck.Integrations.FxSound.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VolumeDeck.Tests/VolumeDeck.Tests.csproj" />
+  </Folder>
+</Solution>

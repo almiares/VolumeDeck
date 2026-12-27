@@ -1,0 +1,33 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Surface" Color="#101518" />
+    <SolidColorBrush x:Key="Panel" Color="#181F23" />
+    <SolidColorBrush x:Key="Line" Color="#303A3F" />
+    <SolidColorBrush x:Key="Text" Color="#F0F4F4" />
+    <SolidColorBrush x:Key="Secondary" Color="#A3B1B7" />
+    <SolidColorBrush x:Key="Green" Color="#A5EDAF" />
+    <SolidColorBrush x:Key="Amber" Color="#F5BD75" />
+    <SolidColorBrush x:Key="ButtonSurface" Color="#20292D" />
+    <SolidColorBrush x:Key="ButtonHover" Color="#2A353B" />
+    <SolidColorBrush x:Key="ButtonPressed" Color="#334249" />
+    <SolidColorBrush x:Key="MutedSurface" Color="#513434" />
+    <SolidColorBrush x:Key="MutedText" Color="#FFD2C9" />
+    <SolidColorBrush x:Key="MutedBorder" Color="#B87B70" />
+    <SolidColorBrush x:Key="IconSurface" Color="#242E33" />
+    <SolidColorBrush x:Key="IconGlyph" Color="#ACC0C5" />
+    <SolidColorBrush x:Key="MasterSurface" Color="#1D2325" />
+    <SolidColorBrush x:Key="MasterBorder" Color="#6A533B" />
+    <SolidColorBrush x:Key="MasterIconSurface" Color="#3B3026" />
+    <SolidColorBrush x:Key="BrandSurface" Color="#21392C" />
+    <SolidColorBrush x:Key="EmptySurface" Color="#13191C" />
+    <SolidColorBrush x:Key="EmptyBorder" Color="#263137" />
+    <SolidColorBrush x:Key="ErrorSurface" Color="#392E24" />
+    <SolidColorBrush x:Key="ErrorText" Color="#FFCA93" />
+    <SolidColorBrush x:Key="ScrollThumb" Color="#607178" />
+    <SolidColorBrush x:Key="FaderRail" Color="#0B1013" />
+    <SolidColorBrush x:Key="FaderRule" Color="#404A50" />
+    <SolidColorBrush x:Key="FaderKnob" Color="#273035" />
+    <SolidColorBrush x:Key="MeterOff" Color="#293633" />
+    <SolidColorBrush x:Key="MeterOn" Color="#9CEFA7" />
+    <SolidColorBrush x:Key="MeterHigh" Color="#F4BB70" />
+</ResourceDictionary>

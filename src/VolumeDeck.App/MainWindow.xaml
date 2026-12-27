@@ -1,0 +1,145 @@
+<Window x:Class="VolumeDeck.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:VolumeDeck.App"
+        Title="VolumeDeck" Icon="Resources/VolumeDeck.ico" Width="880" Height="530" MinWidth="450" MinHeight="405"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResizeWithGrip" FontFamily="Segoe UI" FontSize="13"
+        Background="{DynamicResource Surface}" Foreground="{DynamicResource Text}" UseLayoutRounding="True"
+        Loaded="WindowLoaded" StateChanged="WindowStateChanged" IsVisibleChanged="WindowVisibilityChanged">
+    <Window.Resources>
+        <local:HiddenDrawerWidthConverter x:Key="HiddenDrawerWidth" />
+    </Window.Resources>
+    <Grid Margin="12,8,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" /><RowDefinition />
+            <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid Margin="0,0,12,8" Background="Transparent" MouseLeftButtonDown="DragWindow">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="0.35*" MinWidth="145" MaxWidth="245" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="8,0,0,0">
+                <TextBlock Text="{DynamicResource OutputLabel}" Foreground="{DynamicResource Secondary}" FontSize="11" Margin="0,0,0,2" />
+                <ComboBox ItemsSource="{Binding Outputs}" SelectedItem="{Binding SelectedOutput, Mode=TwoWay}"
+                          DisplayMemberPath="Label" Style="{StaticResource OutputPicker}" Height="32"
+                          ToolTip="{Binding SelectedOutput.Label}" AutomationProperties.Name="{DynamicResource OutputLabel}" />
+            </StackPanel>
+            <WrapPanel VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Height="32" Margin="0,2,12,2">
+                    <Border Width="26" Height="26" Margin="0,0,6,0" Background="{DynamicResource BrandSurface}" CornerRadius="7">
+                        <Path Width="15" Height="15" Data="M 3,9 L 3,15 M 8,5 L 8,19 M 13,2 L 13,22 M 18,7 L 18,17 M 23,10 L 23,14"
+                          Stretch="Uniform" Stroke="{DynamicResource Green}" StrokeThickness="2"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                    </Border>
+                    <TextBlock Text="VolumeDeck" FontSize="15" FontWeight="SemiBold" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                    <Button Style="{StaticResource DeckButton}" Height="32" Margin="0,0,4,0" Click="OpenProfiles"
+                            Content="{DynamicResource ProfilesToolbar}" ToolTip="{DynamicResource Profiles}" />
+                    <Button Style="{StaticResource DeckButton}" Height="32" Margin="0,0,4,0" Click="OpenPreferences"
+                            Content="{DynamicResource Preferences}" />
+                    <Button Style="{StaticResource DeckButton}" Height="32" Click="OpenFxSound" Content="FxSound" />
+                </StackPanel>
+            </WrapPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" ClipToBounds="True">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="{Binding MasterSlotWidth}" /><ColumnDefinition /><ColumnDefinition Width="34" /></Grid.ColumnDefinitions>
+            <ContentControl x:Name="MasterChannel" HorizontalAlignment="Left" VerticalContentAlignment="Stretch"
+                            Margin="0,0,0,24" Focusable="False" Content="{Binding Master}" ContentTemplate="{StaticResource MixerChannel}" />
+            <DockPanel x:Name="ChannelArea" Grid.Column="1">
+                <Border DockPanel.Dock="Right" Background="{DynamicResource Surface}"
+                        BorderBrush="{DynamicResource Line}" BorderThickness="1,0,0,0" Padding="8,0,0,0"
+                        Visibility="{Binding IsHiddenDrawerOpen, Converter={StaticResource VisibleWhenTrue}}"
+                        AutomationProperties.Name="{DynamicResource HiddenChannels}">
+                    <Border.Width>
+                        <MultiBinding Converter="{StaticResource HiddenDrawerWidth}">
+                            <Binding ElementName="ChannelArea" Path="ActualWidth" />
+                            <Binding Path="ChannelWidth" />
+                            <Binding Path="HiddenChannels.Count" />
+                        </MultiBinding>
+                    </Border.Width>
+                <Grid>
+                    <Border Margin="0,0,0,24" Background="{DynamicResource EmptySurface}" CornerRadius="10">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasHiddenChannels}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock Text="{DynamicResource NoHiddenChannels}" HorizontalAlignment="Center" TextAlignment="Center"
+                                   Margin="14" TextWrapping="Wrap" Foreground="{DynamicResource Secondary}" />
+                    </Border>
+                    <ScrollViewer x:Name="HiddenScroll" Style="{StaticResource HorizontalDeck}" PreviewMouseWheel="ScrollMouseWheel"
+                                  SizeChanged="HiddenScrollSizeChanged" AutomationProperties.Name="{DynamicResource HiddenChannels}">
+                        <ItemsControl x:Name="HiddenItems" ItemsSource="{Binding HiddenChannels}" Style="{StaticResource ChannelStrip}"
+                                      GotKeyboardFocus="ChannelKeyboardFocus" />
+                    </ScrollViewer>
+                </Grid>
+                </Border>
+                <Grid>
+                    <Border Margin="0,0,0,24" CornerRadius="12" Background="{DynamicResource EmptySurface}" BorderBrush="{DynamicResource EmptyBorder}" BorderThickness="1">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasChannels}" Value="True"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock Text="{Binding EmptyMessage}" HorizontalAlignment="Center" TextAlignment="Center" Margin="18"
+                                   TextWrapping="Wrap" Foreground="{DynamicResource Secondary}" />
+                    </Border>
+                    <ScrollViewer x:Name="ChannelScroll" Style="{StaticResource HorizontalDeck}"
+                                  ScrollChanged="ScrollPositionChanged" PreviewMouseWheel="ScrollMouseWheel"
+                                  AutomationProperties.Name="{DynamicResource ApplicationChannels}">
+                        <ItemsControl x:Name="ChannelItems" ItemsSource="{Binding Channels}" Style="{StaticResource ChannelStrip}"
+                                      GotKeyboardFocus="ChannelKeyboardFocus" />
+                    </ScrollViewer>
+                </Grid>
+            </DockPanel>
+            <ToggleButton Grid.Column="2" Width="34" Height="92" Padding="0" VerticalAlignment="Top" Margin="0,16,0,0"
+                          Style="{StaticResource DeckToggle}" IsChecked="{Binding IsHiddenDrawerOpen, Mode=TwoWay}"
+                          AutomationProperties.Name="{DynamicResource HiddenChannels}" ToolTip="{DynamicResource HiddenChannels}">
+                <TextBlock Text="{DynamicResource HiddenChannels}" FontWeight="SemiBold">
+                    <TextBlock.LayoutTransform><RotateTransform Angle="-90" /></TextBlock.LayoutTransform>
+                </TextBlock>
+            </ToggleButton>
+        </Grid>
+
+        <Border Grid.Row="2" Margin="0,0,34,0" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="2,2">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="14" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <Ellipse Width="6" Height="6" Fill="{DynamicResource Green}" Margin="0,0,8,0"
+                         VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{Binding OutputName}" FontSize="12"
+                           TextTrimming="CharacterEllipsis"
+                           Foreground="{DynamicResource Secondary}" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="6,0,0,0">
+                    <Button x:Name="ScrollLeftButton" Style="{StaticResource DeckButton}" Width="32" Height="26" Padding="0"
+                            Click="ScrollLeft" AutomationProperties.Name="{DynamicResource PreviousChannels}" ToolTip="{DynamicResource PreviousChannels}" IsEnabled="False">
+                        <Path Data="M 8,2 L 3,7 L 8,12" Stroke="{DynamicResource Text}" StrokeThickness="1.5" />
+                    </Button>
+                    <Button x:Name="ScrollRightButton" Style="{StaticResource DeckButton}" Width="32" Height="26" Margin="4,0,0,0" Padding="0"
+                            Click="ScrollRight" AutomationProperties.Name="{DynamicResource NextChannels}" ToolTip="{DynamicResource NextChannels}" IsEnabled="False">
+                        <Path Data="M 3,2 L 8,7 L 3,12" Stroke="{DynamicResource Text}" StrokeThickness="1.5" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="3" Margin="0,0,12,8" CornerRadius="8" Background="{DynamicResource ErrorSurface}" Padding="10,7">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Error}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <TextBlock Text="{Binding Error}" TextWrapping="Wrap" Foreground="{DynamicResource ErrorText}" AutomationProperties.LiveSetting="Polite" />
+        </Border>
+    </Grid>
+</Window>

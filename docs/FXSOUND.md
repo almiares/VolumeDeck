@@ -1,0 +1,9 @@
+# Integración con FxSound
+
+El panel **FxSound** permite consultar el estado, elegir una salida publicada por FxSound, elegir un preset incluido o personalizado y encender o apagar el procesamiento. Funciona con la interfaz oficial de **FxSound 1.2.17.0**. El mezclador de Windows está disponible independientemente del estado de FxSound. [Documentación de la CLI](https://github.com/fxsound2/fxsound-app/blob/v1.2.17.0/docs/COMMAND_LINE_OPTIONS.md)
+
+Abre FxSound y luego abre su panel en VolumeDeck. El panel vuelve a consultar el estado cada cuatro segundos mientras está visible. **Actualizar estado** permite pedir una lectura en el momento. FxSound escribe el informe en `%APPDATA%\FxSound\status.json`. VolumeDeck espera una escritura nueva y comprueba lo que informa FxSound después de un cambio. La salida confirmada es la que informa la aplicación, y el audio audible se verifica por separado. [Código de FxSound](https://github.com/fxsound2/fxsound-app/blob/v1.2.17.0/fxsound/Source/GUI/FxController.cpp)
+
+Los comandos que usa el módulo son `--status`, `--output`, `--preset` y `--power`. El preset se selecciona con el procesamiento activado. Si el preset activo aparece como modificado, VolumeDeck deja la gestión de esos cambios a FxSound. Al cambiar de preset o aplicar una asociación de salida, esa versión de FxSound puede guardar automáticamente la edición previa. [Implementación en FxSound 1.2.17.0](https://github.com/fxsound2/fxsound-app/blob/v1.2.17.0/fxsound/Source/GUI/FxController.cpp)
+
+FxSound administra su salida y sus asociaciones de presets. Puede cambiar la ruta de Windows al encender o apagar el procesamiento y mostrar su propia ventana al recibir un comando. Para mezclar las sesiones originales, usa **FxSound Speakers** en el selector principal de VolumeDeck cuando esa sea la salida de las aplicaciones. El selector principal cambia el dispositivo que muestra el mezclador.
